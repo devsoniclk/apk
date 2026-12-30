@@ -10,6 +10,7 @@
 .hg/
 .hgignore
 .svn/
+.checkov.yaml
 # Common backup files
 *.swp
 *.bak
@@ -21,6 +22,11 @@
 .idea/
 *.tmproj
 .vscode/
+instructions.md
+README.md
+apk-crds.md
+Version-Upgrade.md
+samples/
 
 # Local dependency sources are packaged by helm dependency build.
 local-charts/
