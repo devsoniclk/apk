@@ -1,0 +1,5 @@
+apiVersion: v2
+name: certmanager-crds
+description: Static cert-manager CRDs for bundled cert-manager
+type: application
+version: 0.1.0

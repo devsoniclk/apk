@@ -342,14 +342,13 @@ certmanager:
   enableRootCa: true
   rootCaSecretName: "kgw-root-certificate"
 
-# The cert-manager CRDs are not shipped in this chart's crds/ directory: Helm
-# applies that directory on every install, whatever the values say, so the CRDs
-# were created even with certmanager.enabled=false. The cert-manager dependency
-# installs them itself when it is enabled, which is the only case where this
-# chart needs them.
+# The conditional certmanager-crds dependency installs the static CRDs before
+# Helm renders Certificate resources, without adopting CRDs into the release.
+# If certmanager.enabled=false, supply cert-manager and its CRDs externally
+# whenever the gateway data plane or identity provider uses Certificates.
 cert-manager:
   crds:
-    enabled: true
+    enabled: false
 
 postgresql:
   enabled: true

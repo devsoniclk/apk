@@ -21,3 +21,6 @@
 .idea/
 *.tmproj
 .vscode/
+
+# Local dependency sources are packaged by helm dependency build.
+local-charts/
